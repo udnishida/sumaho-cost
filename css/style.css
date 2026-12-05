@@ -94,38 +94,38 @@ table.compare .sub { color: #555; font-size: 0.8rem; }
 .home .note-box p:last-child { margin-bottom: 0; }
 .home .section-lead { color: #444; font-size: .95rem; }
 
-/* 使用量カード */
-.home .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
-.home .card {
+/* 使用量カード（Mission 23 でトップ／比較一覧の共通部品に一般化） */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+.card {
   display: flex; flex-direction: column;
   background: #fff; border: 1px solid #cfd9e2; border-radius: 10px;
   padding: 20px 18px 16px; text-decoration: none; color: #222;
 }
-.home .card:hover { border-color: #0b5cad; }
-.home .card:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
-.home .card-usage { font-size: 1.25rem; font-weight: 700; line-height: 1.4; margin: 0; }
-.home .card-use { font-size: .85rem; color: #555; margin: 4px 0 0; }
-.home .card-cheapest { margin: 16px 0 0; font-size: .8rem; font-weight: 700; color: #0b5cad; letter-spacing: .04em; }
-.home .card-plan { font-size: .98rem; font-weight: 700; line-height: 1.55; margin: 2px 0 0; }
-.home .card-total-label { font-size: .8rem; color: #555; margin: 14px 0 0; }
-.home .card-total {
+.card:hover { border-color: #0b5cad; }
+.card:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
+.card-usage { font-size: 1.25rem; font-weight: 700; line-height: 1.4; margin: 0; }
+.card-use { font-size: .85rem; color: #555; margin: 4px 0 0; }
+.card-cheapest { margin: 16px 0 0; font-size: .8rem; font-weight: 700; color: #0b5cad; letter-spacing: .04em; }
+.card-plan { font-size: .98rem; font-weight: 700; line-height: 1.55; margin: 2px 0 0; }
+.card-total-label { font-size: .8rem; color: #555; margin: 14px 0 0; }
+.card-total {
   font-size: 2rem; font-weight: 800; line-height: 1.25; margin: 0;
   white-space: nowrap; font-variant-numeric: tabular-nums;
 }
-.home .card-total small { font-size: 1rem; font-weight: 700; }
-.home .card-monthly { font-size: .92rem; color: #444; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
-.home .card-breakdown {
+.card-total small { font-size: 1rem; font-weight: 700; }
+.card-monthly { font-size: .92rem; color: #444; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+.card-breakdown {
   font-size: .82rem; color: #555; line-height: 1.7;
   border-top: 1px solid #e3eaf1; margin: 14px 0 0; padding-top: 10px;
   font-variant-numeric: tabular-nums;
 }
-.home .card-note {
+.card-note {
   font-size: .9rem; color: #444; line-height: 1.75;
   background: #f4f7fa; border: 1px solid #d5e0ea; border-radius: 6px;
   margin: 12px 0 0; padding: 10px 12px;
 }
-.home .card-link { margin-top: auto; padding-top: 16px; font-size: .92rem; font-weight: 700; color: #0b5cad; }
-.home .card-link::after { content: " →"; }
+.card-link { margin-top: auto; padding-top: 16px; font-size: .92rem; font-weight: 700; color: #0b5cad; }
+.card-link::after { content: " →"; }
 
 /* 比較条件ボックス（比較ページの .conditions とは別部品） */
 .home .cond-box { border: 1px solid #cfd9e2; border-radius: 10px; padding: 4px 20px; margin-top: 20px; }
@@ -157,9 +157,133 @@ table.compare .sub { color: #555; font-size: 0.8rem; }
   .site-nav a { padding: 6px 8px; font-size: .9rem; }
   .home section { margin-top: 32px; }
   .home .hero h1 { font-size: 1.5rem; }
-  .home .cards { grid-template-columns: 1fr; gap: 14px; }
-  .home .card-total { font-size: 1.9rem; }
+  .cards { grid-template-columns: 1fr; gap: 14px; }
+  .card-total { font-size: 1.9rem; }
   .home .cond-box { padding: 2px 16px; }
   .home .cond-box .row { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; }
   .home .formula { font-size: 1.02rem; padding: 18px 10px; line-height: 2; }
 }
+
+/* ==== Mission 23（デザイン改善 Phase 2・標準案）ここから ====
+   Phase 1（トップページのみ）で作った体裁を全ページへ広げ、
+   比較表の読みやすさを改善する。色は青系のまま、装飾は増やさず、
+   強調は地色と文字サイズだけに限る（バッジ・星評価等は使わない）。 */
+
+/* --- 見出しの統一（課題C） ---
+   h2 はトップページの様式（青の下線2px・左ボーダーなし）に全ページで統一。
+   h1 はトップのヒーローに合わせ、下線を持たない体裁に統一する。 */
+h2 {
+  border-left: none; padding-left: 0;
+  border-bottom: 2px solid #0b5cad; padding-bottom: 8px;
+}
+h1 { border-bottom: none; }
+
+/* --- 条件ボックスの統一（課題D） ---
+   比較ページの .conditions を、トップの .cond-box と同じ
+   白地・枠・角丸の見た目に寄せる。 */
+.conditions {
+  background: #fff; border: 1px solid #cfd9e2; border-radius: 10px;
+  padding: 16px 20px;
+}
+
+/* --- 比較表以外の表の体裁（課題D） ---
+   運営者情報ページや計算方法ページ内の表にも、比較表と同じ
+   罫線・余白・見出し行の地色を与える。 */
+table:not(.compare) {
+  border-collapse: collapse; width: 100%; font-size: .92rem; margin: 16px 0;
+}
+table:not(.compare) th, table:not(.compare) td {
+  border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top;
+}
+table:not(.compare) thead th { background: #eef3f8; }
+
+/* --- 計算式ボックスの共通化（課題D・F） ---
+   トップページの .formula と同じ体裁を、計算方法ページでも使う。 */
+.formula {
+  background: #eef4fa; border: 1px solid #cfd9e2; border-radius: 10px;
+  text-align: center; padding: 24px 16px; margin: 20px 0;
+  font-size: 1.15rem; font-weight: 700; line-height: 1.9;
+  font-variant-numeric: tabular-nums;
+}
+.formula .f-op { color: #0b5cad; padding: 0 .1em; }
+.formula .f-term, .formula .f-head { display: inline-block; white-space: nowrap; }
+
+/* --- 目次（課題F：計算方法ページ） --- */
+.toc {
+  background: #f4f7fa; border: 1px solid #d5e0ea; border-radius: 8px;
+  padding: 12px 20px; margin: 20px 0; font-size: .95rem;
+}
+.toc .toc-title { font-weight: 700; margin: 0 0 6px; }
+.toc ul { margin: 6px 0; padding-left: 22px; }
+.toc > nav > ul { margin: 0; }
+
+/* --- スクロールヒント（課題A） ---
+   スマホ幅でのみ表示し、表が横スクロールできることを案内する。 */
+.scroll-hint { display: none; }
+
+/* --- 比較表の読みやすさ改善（課題A・B） --- */
+table.compare {
+  min-width: 1020px; table-layout: fixed;
+  font-size: .86rem; font-variant-numeric: tabular-nums;
+}
+/* 列幅の配分：PC（表示領域1,048px）では全11列が画面内に収まるようにする。
+   幅は先頭行（見出し行）のセルから決まる（table-layout: fixed）。 */
+table.compare th:nth-child(1) { width: 4%; }   /* 順位 */
+table.compare th:nth-child(2) { width: 9%; }   /* 通信会社 */
+table.compare th:nth-child(3) { width: 10%; }  /* プラン */
+table.compare th:nth-child(4) { width: 6%; }   /* 容量 */
+table.compare th:nth-child(5) { width: 8%; }   /* 初期費用（SIM発行料） */
+table.compare th:nth-child(6) { width: 11%; }  /* 月額基本料金 */
+table.compare th:nth-child(7) { width: 11%; }  /* 通話条件 */
+table.compare th:nth-child(8) { width: 10%; }  /* 12か月総額 */
+table.compare th:nth-child(9) { width: 8%; }   /* 総額の月平均 */
+table.compare th:nth-child(10) { width: 16%; } /* 注意事項 */
+table.compare th:nth-child(11) { width: 7%; }  /* 公式サイト */
+table.compare th, table.compare td { overflow-wrap: break-word; padding: 7px 8px; }
+table.compare thead th {
+  white-space: normal;
+  position: sticky; top: 0; z-index: 3;
+}
+table.compare td.num { white-space: normal; }
+table.compare td.carrier { white-space: normal; }
+/* 順位・通信会社の2列を左端に固定し、横スクロール時も行の主語を見失わないようにする */
+table.compare th:first-child, table.compare td:first-child {
+  position: sticky; left: 0; z-index: 2; background: #fff; text-align: center;
+}
+table.compare th:nth-child(2), table.compare td:nth-child(2) {
+  position: sticky; left: 42px; z-index: 2; background: #fff;
+  box-shadow: 1px 0 0 #ccc;
+}
+table.compare thead th:first-child, table.compare thead th:nth-child(2) {
+  background: #eef3f8; z-index: 4;
+}
+/* ゼブラ（固定列も同じ地色にする） */
+table.compare tbody tr:nth-child(even) { background: #f7fafc; }
+table.compare tbody tr:nth-child(even) td:first-child,
+table.compare tbody tr:nth-child(even) td:nth-child(2) { background: #f7fafc; }
+/* 「12か月総額」「総額の月平均」の列：地色と文字サイズだけで静かに強調する */
+table.compare td.total {
+  font-size: 1.02rem; background: #eef4fa; white-space: nowrap;
+}
+table.compare td.monthly { font-size: 1rem; background: #eef4fa; }
+table.compare tbody tr:nth-child(even) td.total,
+table.compare tbody tr:nth-child(even) td.monthly { background: #e4eef7; }
+/* 注意事項列：行間を詰め、行の高さの伸びを抑える */
+table.compare td.note { line-height: 1.65; }
+
+/* PC幅では表が画面内に収まるため、包み要素の横スクロールを無効化し、
+   見出し行の固定（縦スクロール時）がページスクロールに対して効くようにする */
+@media (min-width: 1100px) {
+  .table-wrap { overflow-x: visible; }
+}
+
+@media (max-width: 640px) {
+  .scroll-hint {
+    display: block; font-size: .82rem; color: #555;
+    margin: 12px 0 6px;
+  }
+  table.compare { font-size: .84rem; }
+  .formula { font-size: 1.02rem; padding: 18px 10px; line-height: 2; }
+}
+
+/* ==== Mission 23 ここまで ==== */
