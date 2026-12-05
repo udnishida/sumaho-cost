@@ -49,3 +49,117 @@ table.compare .sub { color: #555; font-size: 0.8rem; }
   h1 { font-size: 1.35rem; }
   main { padding: 16px 0 32px; }
 }
+
+/* ==== Mission 18（デザイン改善 Phase 1）ここから ==== */
+
+/* ヘッダーナビの操作性改善（全ページ共通のヘッダーに対する変更）。
+   リンクをフレックス化し、タップ領域（最小高さ44px）と余白を確保する。
+   折り返し時も各リンクが独立したタップ領域として読めるようにする。 */
+.site-nav { display: flex; flex-wrap: wrap; gap: 2px 6px; margin-top: 6px; }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 6px 10px; margin-right: 0; border-radius: 6px; text-decoration: none;
+}
+.site-nav a:hover { background: #f4f7fa; text-decoration: underline; }
+
+/* トップページ専用部品。すべて .home 配下に限定し、他ページの
+   見た目には影響させない。 */
+.home section { margin-top: 40px; }
+.home h2 {
+  border-left: none; padding-left: 0;
+  border-bottom: 2px solid #0b5cad; padding-bottom: 8px; margin-top: 0;
+}
+.home .hero h1 {
+  border-bottom: none; padding-bottom: 0;
+  font-size: 1.85rem; line-height: 1.5; margin: 8px 0 16px;
+}
+.home .hero h1 .accent { color: #0b5cad; }
+.home .hero .lead { color: #444; max-width: 820px; }
+.home .hero-points {
+  list-style: none; margin: 20px 0 0; padding: 16px 20px;
+  background: #f4f7fa; border: 1px solid #d5e0ea; border-radius: 8px;
+}
+.home .hero-points li { position: relative; padding-left: 26px; font-weight: 600; margin: 6px 0; }
+.home .hero-points li::before {
+  content: ""; position: absolute; left: 2px; top: .55em;
+  width: 12px; height: 12px; border-radius: 50%; background: #0b5cad;
+  box-shadow: inset 0 0 0 3.5px #fff; outline: 1.5px solid #0b5cad;
+}
+.home .note-box {
+  margin: 24px 0 0; padding: 12px 16px;
+  background: #f4f7fa; border: 1px solid #d5e0ea; border-radius: 4px;
+  font-size: .95rem;
+}
+.home .note-box p { margin: 0 0 8px; }
+.home .note-box p:last-child { margin-bottom: 0; }
+.home .section-lead { color: #444; font-size: .95rem; }
+
+/* 使用量カード */
+.home .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+.home .card {
+  display: flex; flex-direction: column;
+  background: #fff; border: 1px solid #cfd9e2; border-radius: 10px;
+  padding: 20px 18px 16px; text-decoration: none; color: #222;
+}
+.home .card:hover { border-color: #0b5cad; }
+.home .card:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
+.home .card-usage { font-size: 1.25rem; font-weight: 700; line-height: 1.4; margin: 0; }
+.home .card-use { font-size: .85rem; color: #555; margin: 4px 0 0; }
+.home .card-cheapest { margin: 16px 0 0; font-size: .8rem; font-weight: 700; color: #0b5cad; letter-spacing: .04em; }
+.home .card-plan { font-size: .98rem; font-weight: 700; line-height: 1.55; margin: 2px 0 0; }
+.home .card-total-label { font-size: .8rem; color: #555; margin: 14px 0 0; }
+.home .card-total {
+  font-size: 2rem; font-weight: 800; line-height: 1.25; margin: 0;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.home .card-total small { font-size: 1rem; font-weight: 700; }
+.home .card-monthly { font-size: .92rem; color: #444; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+.home .card-breakdown {
+  font-size: .82rem; color: #555; line-height: 1.7;
+  border-top: 1px solid #e3eaf1; margin: 14px 0 0; padding-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.home .card-note {
+  font-size: .9rem; color: #444; line-height: 1.75;
+  background: #f4f7fa; border: 1px solid #d5e0ea; border-radius: 6px;
+  margin: 12px 0 0; padding: 10px 12px;
+}
+.home .card-link { margin-top: auto; padding-top: 16px; font-size: .92rem; font-weight: 700; color: #0b5cad; }
+.home .card-link::after { content: " →"; }
+
+/* 比較条件ボックス（比較ページの .conditions とは別部品） */
+.home .cond-box { border: 1px solid #cfd9e2; border-radius: 10px; padding: 4px 20px; margin-top: 20px; }
+.home .cond-box dl { margin: 0; }
+.home .cond-box .row {
+  display: grid; grid-template-columns: 150px 1fr; gap: 4px 16px;
+  padding: 12px 0; border-bottom: 1px solid #e3eaf1;
+}
+.home .cond-box .row:last-of-type { border-bottom: none; }
+.home .cond-box dt { font-weight: 700; font-size: .92rem; }
+.home .cond-box dd { margin: 0; font-size: .92rem; color: #444; font-variant-numeric: tabular-nums; }
+.home .cond-foot { font-size: .92rem; color: #444; margin: 0; padding: 12px 0 14px; }
+
+/* 計算式。項（.f-term）を inline-block + nowrap にし、改行は
+   項と項の間（演算子の位置）でのみ起きるようにする。 */
+.home .formula {
+  background: #eef4fa; border: 1px solid #cfd9e2; border-radius: 10px;
+  text-align: center; padding: 24px 16px; margin: 20px 0 0;
+  font-size: 1.15rem; font-weight: 700; line-height: 1.9;
+  font-variant-numeric: tabular-nums;
+}
+.home .formula .f-op { color: #0b5cad; padding: 0 .1em; }
+.home .formula .f-term, .home .formula .f-head { display: inline-block; white-space: nowrap; }
+.home .formula-note { font-size: .92rem; color: #444; margin: 12px 0 0; }
+.home .detail-link { font-size: .95rem; }
+.home .companies { font-weight: 600; line-height: 2; }
+
+@media (max-width: 640px) {
+  .site-nav a { padding: 6px 8px; font-size: .9rem; }
+  .home section { margin-top: 32px; }
+  .home .hero h1 { font-size: 1.5rem; }
+  .home .cards { grid-template-columns: 1fr; gap: 14px; }
+  .home .card-total { font-size: 1.9rem; }
+  .home .cond-box { padding: 2px 16px; }
+  .home .cond-box .row { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; }
+  .home .formula { font-size: 1.02rem; padding: 18px 10px; line-height: 2; }
+}
