@@ -2,6 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>http://sumaho-cost.com/guide/shop-support/</loc>
+  </url><url>
+    <loc>http://sumaho-cost.com/guide/calls/</loc>
+  </url><url>
+    <loc>http://sumaho-cost.com/guide/family/</loc>
+  </url><url>
+    <loc>http://sumaho-cost.com/guide/data-carryover/</loc>
+  </url><url>
+    <loc>http://sumaho-cost.com/guide/no-credit-card/</loc>
+  </url><url>
+    <loc>http://sumaho-cost.com/guide/no-contract-term/</loc>
+  </url><url>
     <loc>http://sumaho-cost.com/contact/</loc>
   </url><url>
     <loc>http://sumaho-cost.com/method/</loc>
@@ -21,5 +33,7 @@
     <loc>http://sumaho-cost.com/ad-policy/</loc>
   </url><url>
     <loc>http://sumaho-cost.com/compare/</loc>
+  </url><url>
+    <loc>http://sumaho-cost.com/guide/</loc>
   </url>
 </urlset>
