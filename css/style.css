@@ -226,19 +226,30 @@ table.compare {
   min-width: 1020px; table-layout: fixed;
   font-size: .86rem; font-variant-numeric: tabular-nums;
 }
-/* 列幅の配分：PC（表示領域1,048px）では全11列が画面内に収まるようにする。
+/* 列幅の配分（Mission 35：総合スコア列と総額順位列を追加し全13列に）。
    幅は先頭行（見出し行）のセルから決まる（table-layout: fixed）。 */
 table.compare th:nth-child(1) { width: 4%; }   /* 順位 */
-table.compare th:nth-child(2) { width: 9%; }   /* 通信会社 */
-table.compare th:nth-child(3) { width: 10%; }  /* プラン */
-table.compare th:nth-child(4) { width: 6%; }   /* 容量 */
-table.compare th:nth-child(5) { width: 8%; }   /* 初期費用（SIM発行料） */
-table.compare th:nth-child(6) { width: 11%; }  /* 月額基本料金 */
-table.compare th:nth-child(7) { width: 11%; }  /* 通話条件 */
-table.compare th:nth-child(8) { width: 10%; }  /* 12か月総額 */
-table.compare th:nth-child(9) { width: 8%; }   /* 総額の月平均 */
-table.compare th:nth-child(10) { width: 16%; } /* 注意事項 */
-table.compare th:nth-child(11) { width: 7%; }  /* 公式サイト */
+table.compare th:nth-child(2) { width: 8%; }   /* 通信会社 */
+table.compare th:nth-child(3) { width: 13%; }  /* 総合スコア（内訳） */
+table.compare th:nth-child(4) { width: 9%; }   /* プラン */
+table.compare th:nth-child(5) { width: 5%; }   /* 容量 */
+table.compare th:nth-child(6) { width: 7%; }   /* 初期費用（SIM発行料） */
+table.compare th:nth-child(7) { width: 9%; }   /* 月額基本料金 */
+table.compare th:nth-child(8) { width: 10%; }  /* 通話条件 */
+table.compare th:nth-child(9) { width: 8%; }   /* 12か月総額 */
+table.compare th:nth-child(10) { width: 4%; }  /* 総額順位 */
+table.compare th:nth-child(11) { width: 7%; }  /* 総額の月平均 */
+table.compare th:nth-child(12) { width: 11%; } /* 注意事項 */
+table.compare th:nth-child(13) { width: 5%; }  /* 公式サイト */
+/* 総合スコア列とスコア説明ボックス（Mission 35） */
+table.compare td.score { line-height: 1.55; }
+table.compare td.score strong { font-size: 1.02rem; }
+.score-guide {
+  border: 1px solid #d5e0ea; border-radius: 8px; background: #f7fafc;
+  padding: 12px 16px; margin: 20px 0;
+}
+.score-guide h2 { margin-top: 4px; }
+.score-guide ul { margin: 8px 0; }
 table.compare th, table.compare td { overflow-wrap: break-word; padding: 7px 8px; }
 table.compare thead th {
   white-space: normal;
