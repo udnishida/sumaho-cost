@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: http://sumaho-cost.com/sitemap.xml
+Sitemap: https://sumaho-cost.com/sitemap.xml
