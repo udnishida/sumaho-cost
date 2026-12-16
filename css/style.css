@@ -319,3 +319,22 @@ table.compare td.note { line-height: 1.65; }
 .page-dates { font-size: .85rem; color: #555; margin: 10px 0 0; }
 
 /* ==== Mission 33 ここまで ==== */
+
+/* ==== Mission 45（2年・3年総額／元が取れる月）ここから ====
+   計算表（table.calc）：比較表以外の表の体裁に、数値の右寄せ・
+   等幅数字・総額列の強調・横スクロール用の最小幅を足す。 */
+table.calc { min-width: 720px; font-variant-numeric: tabular-nums; }
+table.calc td.num, table.calc th.num { text-align: right; white-space: nowrap; }
+table.calc td.total { font-weight: 700; background: #eef4fa; }
+table.calc tbody tr:nth-child(even) { background: #f7fafc; }
+table.calc tbody tr:nth-child(even) td.total { background: #e4eef7; }
+table.calc td.carrier { font-weight: 700; white-space: nowrap; }
+table.calc .sub { color: #555; font-size: 0.8rem; }
+/* ==== Mission 45 ここまで ==== */
+
+/* Mission 45 修正：計算表の注記行の折り返しとプラン列の最小幅、
+   長い計算式（元が取れる月）の折り返し許可 */
+table.calc { min-width: 640px; }
+table.calc td.num .sub { display: block; white-space: normal; }
+table.calc td.plan { min-width: 7em; }
+.formula-long .f-term { white-space: normal; }
