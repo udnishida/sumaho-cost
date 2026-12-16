@@ -39,7 +39,7 @@
 </header>
 <main class="wrap">
 
-<article>
+<article class="compare-page has-sticky-bar">
 <h1>月5GBおすすめ格安SIM｜1年総額で11社比較</h1>
 <p class="page-dates">掲載日：2026年12月16日／最終更新日：2026年12月16日</p>
 <p class="meta-line">11社を通常料金で比較｜料金確認日 2026年12月16日</p>
@@ -49,7 +49,7 @@
     <div class="cc-main-points">
       <section class="cc-main-point">
         <p class="cc-point-label">回線</p>
-        <p class="cc-carrier">povo</p>
+        <p class="cc-carrier brand-povo">povo</p>
         <p class="cc-plan">povo2.0（トッピング）</p>
       </section>
       <section class="cc-main-point">
@@ -76,14 +76,16 @@
   <ul>
     <li><a href="#結論5gb帯はpovoが最安月額最安のiijmioは初期費用で4位">結論：5GB帯はpovoが最安、月額最安のIIJmioは初期費用で4位</a></li>
     <li><a href="#月5gb前後11社の12か月総額総額順">月5GB前後：11社の12か月総額（総額順）</a></li>
-    <li><a href="#計算式と前提">計算式と前提</a></li>
     <li><a href="#5gbを超えた月はどうなるか">5GBを超えた月はどうなるか</a></li>
-    <li><a href="#注意点">注意点</a></li>
     <li><a href="#他の容量帯と比べる">他の容量帯と比べる</a></li>
   </ul>
 </nav>
   </details>
 </nav>
+
+<div class="sticky-conclusion" role="navigation" aria-label="総額順位1位へのショートカット">
+  <a href="#rank-1">総額順位1位：povo（12か月総額 13,200円）</a>
+</div>
 
 <p>月に5GB前後使う方を対象に、主要11社の料金を「初期費用を含めた12か月総額」で計算し直した比較です。総額最安はpovo（12か月総額13,200円）で、NUROモバイル（14,630円）、HISモバイル（15,180円）、IIJmio（15,683円）と続きます。</p>
 <p><strong>このページの順位は、12か月総額のみによる順位（総額順）です。</strong>月3GB・10GB・20GBの本編ページにある総合スコア（総額に特典・契約条件などを加えた順位）は、この5GBページには付けていません。契約条件まで含めて選びたい方は、<a href="/compare/">使用量別の比較</a>の各ページもあわせてご覧ください。</p>
@@ -98,12 +100,18 @@
 </ul>
 <h2 id="月5gb前後11社の12か月総額総額順">月5GB前後：11社の12か月総額（総額順）</h2>
 
-<p class="cards-lead">バッジの数字は総額順位です（このページに総合スコアはありません）。各カードの内訳・通話条件・注意事項は「条件・注意事項の詳細」を開いてご覧ください。</p>
+<p class="cards-lead" id="sort-note">バッジの数字は総額順位です（このページに総合スコアはありません）。表示順は総額順です。各カードの内訳・通話条件・注意事項は「条件・注意事項の詳細」を開いてご覧ください。</p>
+<div class="sort-toggle" role="group" aria-label="カードの並び替え">
+  <span class="sort-toggle-label">並び順</span>
+  <button type="button" data-sort="total" aria-pressed="true">総額順</button>
+  <button type="button" data-sort="monthly" aria-pressed="false">月平均順</button>
+</div>
 <div class="c-cards">
-<article class="c-card rank-top1" id="rank-1">
+<article class="c-card rank-top1" id="rank-1" data-score-rank="1" data-total-rank="1" data-total="13200" data-monthly="1100.0">
   <header class="c-head">
     <span class="rank-badge rank-1" aria-label="総額順位 1位">1</span>
-    <h3 class="c-carrier">povo</h3>
+    <h3 class="c-carrier brand-povo">povo</h3>
+    <p class="c-badges"><span class="c-badge c-badge-cheapest">総額最安</span><span class="c-badge">初期費用0円</span></p>
   </header>
   <div class="c-points">
     <section class="c-point c-line">
@@ -116,14 +124,14 @@
       <h4>料金例</h4>
       <p class="c-total-label">12か月総額（初期費用込み）</p>
       <p class="c-total">13,200<small>円</small></p>
-      <p class="c-monthly">総額の月平均 1,100円</p>
+      <p class="c-monthly">総額の月平均 1,100円</p><p class="c-cond-mark"><a href="#detail-rank-1" data-open-detail>※料金の条件あり（詳細）</a></p>
     </section>
     <section class="c-point c-for">
       <h4>向いてる人</h4>
       <p class="c-for-text">とにかく1年間の支払総額を抑えたい人、月ごとの使用量に波があり、年間でまとめて使いたい人</p>
     </section>
   </div>
-  <details class="c-detail">
+  <details class="c-detail" id="detail-rank-1">
     <summary>条件・注意事項の詳細</summary>
     <dl class="c-detail-list">
       <div><dt>内訳</dt><dd>月額基本料金 1,100.0円／初期費用 0円／SIM発行料 0円。トッピング12か月総額13,200円の月額換算（データ追加60GB(365日間)×1回）。総額順位 1位（11社中）</dd></div>
@@ -135,10 +143,10 @@
   <p class="c-cta"><a class="official-btn" href="https://povo.jp/topping-list/detail/60G_365d/" rel="noopener" title="公式サイト（料金ページ）">公式サイト</a></p>
 </article>
 
-<article class="c-card" id="rank-2">
+<article class="c-card" id="rank-2" data-score-rank="2" data-total-rank="2" data-total="14630" data-monthly="1219.2">
   <header class="c-head">
     <span class="rank-badge" aria-label="総額順位 2位">2</span>
-    <h3 class="c-carrier">NUROモバイル</h3>
+    <h3 class="c-carrier brand-nuro">NUROモバイル</h3>
   </header>
   <div class="c-points">
     <section class="c-point c-line">
@@ -151,14 +159,14 @@
       <h4>料金例</h4>
       <p class="c-total-label">12か月総額（初期費用込み）</p>
       <p class="c-total">14,630<small>円</small></p>
-      <p class="c-monthly">総額の月平均 1,219.2円</p>
+      <p class="c-monthly">総額の月平均 1,219.2円</p><p class="c-cond-mark"><a href="#detail-rank-2" data-open-detail>※料金の条件あり（詳細）</a></p>
     </section>
     <section class="c-point c-for">
       <h4>向いてる人</h4>
       <p class="c-for-text">縛りなしで気軽に試したい人、月5GB前後で使用量が安定している人</p>
     </section>
   </div>
-  <details class="c-detail">
+  <details class="c-detail" id="detail-rank-2">
     <summary>条件・注意事項の詳細</summary>
     <dl class="c-detail-list">
       <div><dt>内訳</dt><dd>月額基本料金 990円／初期費用 3,300円／SIM発行料 440円。ご利用開始月は月額基本料金0円。総額順位 2位（11社中）</dd></div>
@@ -170,10 +178,10 @@
   <p class="c-cta"><a class="official-btn" href="https://mobile.nuro.jp/plan/" rel="noopener" title="公式サイト（料金ページ）">公式サイト</a></p>
 </article>
 
-<article class="c-card" id="rank-3">
+<article class="c-card" id="rank-3" data-score-rank="3" data-total-rank="3" data-total="15180" data-monthly="1265.0">
   <header class="c-head">
     <span class="rank-badge" aria-label="総額順位 3位">3</span>
-    <h3 class="c-carrier">HISモバイル</h3>
+    <h3 class="c-carrier brand-his">HISモバイル</h3>
   </header>
   <div class="c-points">
     <section class="c-point c-line">
@@ -193,7 +201,7 @@
       <p class="c-for-text">縛りなしで気軽に試したい人</p>
     </section>
   </div>
-  <details class="c-detail">
+  <details class="c-detail" id="detail-rank-3">
     <summary>条件・注意事項の詳細</summary>
     <dl class="c-detail-list">
       <div><dt>内訳</dt><dd>月額基本料金 990円／初期費用 3,300円／SIM発行料 0円。総額順位 3位（11社中）</dd></div>
@@ -205,10 +213,10 @@
   <p class="c-cta"><a class="official-btn" href="https://his-mobile.com/domestic/planlp_2022splan" rel="noopener" title="公式サイト（料金ページ）">公式サイト</a></p>
 </article>
 
-<article class="c-card" id="rank-4">
+<article class="c-card" id="rank-4" data-score-rank="4" data-total-rank="4" data-total="15683" data-monthly="1306.9">
   <header class="c-head">
     <span class="rank-badge" aria-label="総額順位 4位">4</span>
-    <h3 class="c-carrier">IIJmio</h3>
+    <h3 class="c-carrier brand-iijmio">IIJmio</h3>
   </header>
   <div class="c-points">
     <section class="c-point c-line">
@@ -228,7 +236,7 @@
       <p class="c-for-text">月5GB前後で使用量が安定している人</p>
     </section>
   </div>
-  <details class="c-detail">
+  <details class="c-detail" id="detail-rank-4">
     <summary>条件・注意事項の詳細</summary>
     <dl class="c-detail-list">
       <div><dt>内訳</dt><dd>月額基本料金 950円／初期費用 3,850円／SIM発行料 433円。総額順位 4位（11社中）</dd></div>
@@ -240,10 +248,10 @@
   <p class="c-cta"><a class="official-btn" href="https://www.iijmio.jp/gigaplan/" rel="noopener" title="公式サイト（料金ページ）">公式サイト</a></p>
 </article>
 
-<article class="c-card" id="rank-5">
+<article class="c-card" id="rank-5" data-score-rank="5" data-total-rank="5" data-total="17340" data-monthly="1445.0">
   <header class="c-head">
     <span class="rank-badge" aria-label="総額順位 5位">5</span>
-    <h3 class="c-carrier">日本通信SIM</h3>
+    <h3 class="c-carrier brand-nihontsushin">日本通信SIM</h3>
   </header>
   <div class="c-points">
     <section class="c-point c-line">
@@ -256,14 +264,14 @@
       <h4>料金例</h4>
       <p class="c-total-label">12か月総額（初期費用込み）</p>
       <p class="c-total">17,340<small>円</small></p>
-      <p class="c-monthly">総額の月平均 1,445円</p>
+      <p class="c-monthly">総額の月平均 1,445円</p><p class="c-cond-mark"><a href="#detail-rank-5" data-open-detail>※料金の条件あり（詳細）</a></p>
     </section>
     <section class="c-point c-for">
       <h4>向いてる人</h4>
       <p class="c-for-text">縛りなしで気軽に試したい人、月5GB前後で使用量が安定している人</p>
     </section>
   </div>
-  <details class="c-detail">
+  <details class="c-detail" id="detail-rank-5">
     <summary>条件・注意事項の詳細</summary>
     <dl class="c-detail-list">
       <div><dt>内訳</dt><dd>月額基本料金 1,170円／初期費用 3,300円／SIM発行料 0円。追加4GB購入（参考計算）。総額順位 5位（11社中）</dd></div>
@@ -275,10 +283,10 @@
   <p class="c-cta"><a class="official-btn" href="https://www.nihontsushin.com/plan/plansimple_detail.html" rel="noopener" title="公式サイト（料金ページ）">公式サイト</a></p>
 </article>
 
-<article class="c-card" id="rank-6">
+<article class="c-card" id="rank-6" data-score-rank="6" data-total-rank="6" data-total="22506" data-monthly="1875.5">
   <header class="c-head">
     <span class="rank-badge" aria-label="総額順位 6位">6</span>
-    <h3 class="c-carrier">mineo</h3>
+    <h3 class="c-carrier brand-mineo">mineo</h3>
   </header>
   <div class="c-points">
     <section class="c-point c-line">
@@ -298,7 +306,7 @@
       <p class="c-for-text">縛りなしで気軽に試したい人</p>
     </section>
   </div>
-  <details class="c-detail">
+  <details class="c-detail" id="detail-rank-6">
     <summary>条件・注意事項の詳細</summary>
     <dl class="c-detail-list">
       <div><dt>内訳</dt><dd>月額基本料金 1,518円／初期費用 3,850円／SIM発行料 440円。総額順位 6位（11社中）</dd></div>
@@ -310,10 +318,11 @@
   <p class="c-cta"><a class="official-btn" href="https://mineo.jp/price/" rel="noopener" title="公式サイト（料金ページ）">公式サイト</a></p>
 </article>
 
-<article class="c-card" id="rank-7">
+<article class="c-card" id="rank-7" data-score-rank="7" data-total-rank="7" data-total="26136" data-monthly="2178.0">
   <header class="c-head">
     <span class="rank-badge" aria-label="総額順位 7位">7</span>
-    <h3 class="c-carrier">楽天モバイル</h3>
+    <h3 class="c-carrier brand-rakuten">楽天モバイル</h3>
+    <p class="c-badges"><span class="c-badge">初期費用0円</span></p>
   </header>
   <div class="c-points">
     <section class="c-point c-line">
@@ -326,14 +335,14 @@
       <h4>料金例</h4>
       <p class="c-total-label">12か月総額（初期費用込み）</p>
       <p class="c-total">26,136<small>円</small></p>
-      <p class="c-monthly">総額の月平均 2,178円</p>
+      <p class="c-monthly">総額の月平均 2,178円</p><p class="c-cond-mark"><a href="#detail-rank-7" data-open-detail>※料金の条件あり（詳細）</a></p>
     </section>
     <section class="c-point c-for">
       <h4>向いてる人</h4>
       <p class="c-for-text">少ない月は安く抑えられる段階制を活かしたい人、縛りなしで気軽に試したい人</p>
     </section>
   </div>
-  <details class="c-detail">
+  <details class="c-detail" id="detail-rank-7">
     <summary>条件・注意事項の詳細</summary>
     <dl class="c-detail-list">
       <div><dt>内訳</dt><dd>月額基本料金 2,178円／初期費用 0円／SIM発行料 0円。段階（3GB超〜20GB）。総額順位 7位（11社中）</dd></div>
@@ -345,10 +354,10 @@
   <p class="c-cta"><a class="official-btn" href="https://network.mobile.rakuten.co.jp/fee/" rel="noopener" title="公式サイト（料金ページ）">公式サイト</a></p>
 </article>
 
-<article class="c-card" id="rank-8">
+<article class="c-card" id="rank-8" data-score-rank="8" data-total-rank="8" data-total="28930" data-monthly="2410.8">
   <header class="c-head">
     <span class="rank-badge" aria-label="総額順位 8位">8</span>
-    <h3 class="c-carrier">LINEMO</h3>
+    <h3 class="c-carrier brand-linemo">LINEMO</h3>
   </header>
   <div class="c-points">
     <section class="c-point c-line">
@@ -361,14 +370,14 @@
       <h4>料金例</h4>
       <p class="c-total-label">12か月総額（初期費用込み）</p>
       <p class="c-total">28,930<small>円</small></p>
-      <p class="c-monthly">総額の月平均 2,410.8円</p>
+      <p class="c-monthly">総額の月平均 2,410.8円</p><p class="c-cond-mark"><a href="#detail-rank-8" data-open-detail>※料金の条件あり（詳細）</a></p>
     </section>
     <section class="c-point c-for">
       <h4>向いてる人</h4>
       <p class="c-for-text">少ない月は安く抑えられる段階制を活かしたい人</p>
     </section>
   </div>
-  <details class="c-detail">
+  <details class="c-detail" id="detail-rank-8">
     <summary>条件・注意事項の詳細</summary>
     <dl class="c-detail-list">
       <div><dt>内訳</dt><dd>月額基本料金 2,090円／初期費用 3,850円／SIM発行料 0円。段階（3GB超〜10GB）。総額順位 8位（11社中）</dd></div>
@@ -380,10 +389,11 @@
   <p class="c-cta"><a class="official-btn" href="https://www.linemo.jp/plan/" rel="noopener" title="公式サイト（料金ページ）">公式サイト</a></p>
 </article>
 
-<article class="c-card" id="rank-9">
+<article class="c-card" id="rank-9" data-score-rank="9" data-total-rank="9" data-total="37620" data-monthly="3135.0">
   <header class="c-head">
     <span class="rank-badge" aria-label="総額順位 9位">9</span>
-    <h3 class="c-carrier">ahamo</h3>
+    <h3 class="c-carrier brand-ahamo">ahamo</h3>
+    <p class="c-badges"><span class="c-badge">初期費用0円</span></p>
   </header>
   <div class="c-points">
     <section class="c-point c-line">
@@ -396,14 +406,14 @@
       <h4>料金例</h4>
       <p class="c-total-label">12か月総額（初期費用込み）</p>
       <p class="c-total">37,620<small>円</small></p>
-      <p class="c-monthly">総額の月平均 3,135円</p>
+      <p class="c-monthly">総額の月平均 3,135円</p><p class="c-cond-mark"><a href="#detail-rank-9" data-open-detail>※料金の条件あり（詳細）</a></p>
     </section>
     <section class="c-point c-for">
       <h4>向いてる人</h4>
       <p class="c-for-text">縛りなしで気軽に試したい人、容量に余裕を持って使いたい人</p>
     </section>
   </div>
-  <details class="c-detail">
+  <details class="c-detail" id="detail-rank-9">
     <summary>条件・注意事項の詳細</summary>
     <dl class="c-detail-list">
       <div><dt>内訳</dt><dd>月額基本料金 3,135円／初期費用 0円／SIM発行料 0円。段階（〜40GB）。総額順位 9位（11社中）</dd></div>
@@ -415,10 +425,10 @@
   <p class="c-cta"><a class="official-btn" href="https://www.docomo.ne.jp/info/news_release/2026/09/25_00.html" rel="noopener" title="公式サイト（料金ページ）">公式サイト</a></p>
 </article>
 
-<article class="c-card" id="rank-10">
+<article class="c-card" id="rank-10" data-score-rank="10" data-total-rank="10" data-total="39226" data-monthly="3268.8">
   <header class="c-head">
     <span class="rank-badge" aria-label="総額順位 10位">10</span>
-    <h3 class="c-carrier">UQ mobile</h3>
+    <h3 class="c-carrier brand-uq">UQ mobile</h3>
   </header>
   <div class="c-points">
     <section class="c-point c-line">
@@ -431,14 +441,14 @@
       <h4>料金例</h4>
       <p class="c-total-label">12か月総額（初期費用込み）</p>
       <p class="c-total">39,226<small>円</small></p>
-      <p class="c-monthly">総額の月平均 3,268.8円</p>
+      <p class="c-monthly">総額の月平均 3,268.8円</p><p class="c-cond-mark"><a href="#detail-rank-10" data-open-detail>※料金の条件あり（詳細）</a></p>
     </section>
     <section class="c-point c-for">
       <h4>向いてる人</h4>
       <p class="c-for-text">縛りなしで気軽に試したい人、容量に余裕を持って使いたい人</p>
     </section>
   </div>
-  <details class="c-detail">
+  <details class="c-detail" id="detail-rank-10">
     <summary>条件・注意事項の詳細</summary>
     <dl class="c-detail-list">
       <div><dt>内訳</dt><dd>月額基本料金 2,948円／初期費用 3,850円／SIM発行料 0円。5GB以下利用時の料金（基本4,048円−1,100円）。総額順位 10位（11社中）</dd></div>
@@ -450,10 +460,10 @@
   <p class="c-cta"><a class="official-btn" href="https://www.uqwimax.jp/mobile/plan/tokutoku2/" rel="noopener" title="公式サイト（料金ページ）">公式サイト</a></p>
 </article>
 
-<article class="c-card" id="rank-11">
+<article class="c-card" id="rank-11" data-score-rank="11" data-total-rank="11" data-total="43186" data-monthly="3598.8">
   <header class="c-head">
     <span class="rank-badge" aria-label="総額順位 11位">11</span>
-    <h3 class="c-carrier">ワイモバイル</h3>
+    <h3 class="c-carrier brand-ymobile">ワイモバイル</h3>
   </header>
   <div class="c-points">
     <section class="c-point c-line">
@@ -473,7 +483,7 @@
       <p class="c-for-text">縛りなしで気軽に試したい人、月5GB前後で使用量が安定している人</p>
     </section>
   </div>
-  <details class="c-detail">
+  <details class="c-detail" id="detail-rank-11">
     <summary>条件・注意事項の詳細</summary>
     <dl class="c-detail-list">
       <div><dt>内訳</dt><dd>月額基本料金 3,278円／初期費用 3,850円／SIM発行料 0円。総額順位 11位（11社中）</dd></div>
@@ -488,7 +498,8 @@
 </div>
 
 <p>カードの読み方です。「容量」は選定したプランの容量で、「余り」は5GB使用時に余る容量です。UQ mobileの容量30GBは基本容量で、月額2,948円は「月間データ利用量が5GB以下の場合に1,100円引き」が適用された料金です。5GBを少しでも超えると4,048円になります。</p>
-<h2 id="計算式と前提">計算式と前提</h2>
+<details class="acc-group conditions-fold" id="acc-premise">
+<summary>計算の前提</summary>
 <p class="formula formula-long"><span class="f-head">12か月総額</span> <span class="f-op">＝</span> <span class="f-term">初期費用</span> <span class="f-op">＋</span> <span class="f-term">SIM発行料</span> <span class="f-op">＋</span> <span class="f-term">月額基本料金×12（NUROモバイルは開始月0円のため×11）</span> <span class="f-op">＋</span> <span class="f-term">データ追加料金×12</span> <span class="f-op">＋</span> <span class="f-term">通話料金×12（通話なしのため0円）</span></p>
 <ul>
 <li>選定ルールは本編と同じく、<strong>月5GBの使用量をまかなえる最小のプラン</strong>です。段階制プランは5GB使用時に適用される段階の月額を使い、従量制（日本通信SIM）は5GB使用時の月額（基本料290円＋追加1GBあたり220円×4GB＝1,170円）で計算しています。</li>
@@ -497,6 +508,7 @@
 <li>料金は2026年12月16日に各社の公式ページで確認した、2026年12月1日適用の通常料金です。金額はすべて税込で、<strong>期間限定キャンペーン・ポイント還元、家族割・セット割などの割引は含みません</strong>。オンライン申込・物理SIMを基本条件としています。</li>
 <li>比較の範囲は当サイトの比較対象11社の中で、対象外の会社を含めた市場全体の最安ではありません。計算の前提の詳細は<a href="/method/">比較方法・計算ルール</a>をご覧ください。</li>
 </ul>
+</details>
 <h2 id="5gbを超えた月はどうなるか">5GBを超えた月はどうなるか</h2>
 <p>5GB帯では、プランの容量が5GBちょうどの会社と、7GB以上の余裕がある会社が混ざります。使いすぎた月の扱いも会社で違います。</p>
 <ul>
@@ -506,13 +518,6 @@
 <li><strong>プール型</strong>（povo）：60GBを365日間で使うため、旅行月などに多く使っても年間の総量で調整できます。逆に、年間60GBを超える使い方が続くと途中で買い足しが必要になります。</li>
 <li><strong>段階制</strong>（楽天モバイル、LINEMO、UQ mobile）：使用量が段階の境目をまたぐと月額が変わります。楽天モバイルは3GB以下で1,078円、LINEMOは3GB以下で990円、UQ mobileは5GB超で4,048円です。実際の使用量が境目の前後にある方は、<a href="/compare/3gb/">月3GB前後の比較</a>と見比べてください。</li>
 </ul>
-<h2 id="注意点">注意点</h2>
-<ul>
-<li><strong>このページに総合スコアはありません</strong>。店舗サポートや契約の柔軟さまで含めた順位は、月3GB・10GB・20GBの本編ページの総合スコアをご覧ください。5GB帯で総額上位のpovo・HISモバイル・NUROモバイル・IIJmioは、店舗サポートのない会社です。店舗で相談したい方は<a href="/guide/shop-support/">店舗で相談できる格安SIM</a>もご覧ください。</li>
-<li><strong>通話料は含みません</strong>。電話をよくかける方は、かけ放題を付けた場合の総額を計算した<a href="/compare/call-included/">かけ放題込みの12か月総額比較</a>をご覧ください。</li>
-<li><strong>家族割・セット割は含みません</strong>。家族でまとめる場合は、割引込みの世帯総額を計算した<a href="/compare/family-total/">家族割・セット割込みの世帯総額比較</a>をご覧ください。</li>
-<li><strong>料金改定</strong>：料金は2026年12月16日に各社の公式ページで確認したものです。料金は改定されることがあります。申込の際は各社の公式サイトで最新の料金をご確認ください。</li>
-</ul>
 <h2 id="他の容量帯と比べる">他の容量帯と比べる</h2>
 <ul>
 <li><a href="/compare/3gb/">月3GB前後の比較</a></li>
@@ -520,8 +525,68 @@
 <li><a href="/compare/20gb/">月20GB前後の比較</a></li>
 <li>2年・3年使う前提の総額は<a href="/compare/long-term/">2年・3年総額比較</a>、計算の前提と順位の決め方は<a href="/method/">比較方法・計算ルール</a>をご覧ください。</li>
 </ul>
-<p class="fineprint">このページの総額は、各社公式情報に基づく当サイトの比較データで計算したものです。順位は12か月総額のみによるもので、通信速度や通信品質の評価は含みません。会社名のリンクは各社の公式サイトへの通常リンクで、広告リンクではありません。</p>
 
+
+<div class="acc-groups">
+<details class="acc-group conditions-fold" id="acc-ads">
+  <summary>広告と提携</summary>
+  <p>このページの総額は、各社公式情報に基づく当サイトの比較データで計算したものです。順位は12か月総額のみによるもので、通信速度や通信品質の評価は含みません。会社名のリンクは各社の公式サイトへの通常リンクで、広告リンクではありません。</p>
+</details>
+
+<details class="acc-group conditions-fold" id="acc-conditions">
+  <summary>条件詳細</summary>
+  <ul>
+    <li><strong>このページに総合スコアはありません</strong>。店舗サポートや契約の柔軟さまで含めた順位は、月3GB・10GB・20GBの本編ページの総合スコアをご覧ください。5GB帯で総額上位のpovo・HISモバイル・NUROモバイル・IIJmioは、店舗サポートのない会社です。店舗で相談したい方は<a href="/guide/shop-support/">店舗で相談できる格安SIM</a>もご覧ください。</li>
+    <li><strong>通話料は含みません</strong>。電話をよくかける方は、かけ放題を付けた場合の総額を計算した<a href="/compare/call-included/">かけ放題込みの12か月総額比較</a>をご覧ください。</li>
+    <li><strong>家族割・セット割は含みません</strong>。家族でまとめる場合は、割引込みの世帯総額を計算した<a href="/compare/family-total/">家族割・セット割込みの世帯総額比較</a>をご覧ください。</li>
+    <li><strong>料金改定</strong>：料金は2026年12月16日に各社の公式ページで確認したものです。料金は改定されることがあります。申込の際は各社の公式サイトで最新の料金をご確認ください。</li>
+  </ul>
+</details>
+</div>
+
+<script>
+
+if (window.matchMedia("(min-width: 1100px)").matches) {
+  document.querySelectorAll("details.conditions-fold").forEach(function (d) { d.open = true; });
+}
+
+(function () {
+  var toggle = document.querySelector(".sort-toggle");
+  var container = document.querySelector(".c-cards");
+  var note = document.getElementById("sort-note");
+  if (!toggle || !container) return;
+  toggle.classList.add("js-on");
+  var cards = Array.prototype.slice.call(container.querySelectorAll(".c-card"));
+  var notes = {
+    total: "バッジの数字は総額順位です（このページに総合スコアはありません）。表示順は総額順です。各カードの内訳・通話条件・注意事項は「条件・注意事項の詳細」を開いてご覧ください。",
+    monthly: "表示順は総額の月平均の安い順です（月平均は総額÷12のため、総額順と同じ並びになります）。バッジの数字は総額順位です。各カードの内訳・通話条件・注意事項は「条件・注意事項の詳細」を開いてご覧ください。"
+  };
+  toggle.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-sort]");
+    if (!btn) return;
+    var key = btn.getAttribute("data-sort");
+    toggle.querySelectorAll("button[data-sort]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    var sorted = cards.slice().sort(function (a, b) {
+      if (key === "total") return (+a.dataset.totalRank) - (+b.dataset.totalRank);
+      var dm = (+a.dataset.monthly) - (+b.dataset.monthly);
+      return dm !== 0 ? dm : (+a.dataset.total) - (+b.dataset.total);
+    });
+    sorted.forEach(function (c) { container.appendChild(c); });
+    if (note && notes[key]) note.textContent = notes[key];
+  });
+})();
+
+document.querySelectorAll("[data-open-detail]").forEach(function (a) {
+  a.addEventListener("click", function () {
+    var card = a.closest(".c-card");
+    if (!card) return;
+    var d = card.querySelector("details.c-detail");
+    if (d) d.open = true;
+  });
+});
+</script>
 </article>
 
 </main>
