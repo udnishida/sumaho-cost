@@ -409,7 +409,7 @@ table.calc td.plan { min-width: 7em; }
   transition: transform .15s;
 }
 .toc-fold[open] > summary::before { transform: rotate(90deg); }
-.toc-fold > summary::after { content: "（タップで開く）"; font-size: .8rem; font-weight: 400; color: #555; }
+.toc-fold > summary::after { content: "（開く）"; font-size: .8rem; font-weight: 400; color: #555; }
 .toc-fold[open] > summary::after { content: "（タップで閉じる）"; }
 .toc-fold > summary:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
 
@@ -754,3 +754,93 @@ table.compare tr.rank-top1 td.total, table.compare tr.rank-top1 td.monthly { bac
 }
 
 /* ==== Mission 54 ここまで ==== */
+
+/* ==== Mission 55（簡素化：要素を減らし、余白を増やす）ここから ====
+   比較4ページの見た目を簡素化する。料金・計算・順位・スコアは変更しない。
+   信頼チップの箱表示をやめて1行テキストにし、結論まわりの段数を減らし、
+   カードはスコアバー廃止・チップ最大3個・バッジは数字のみ（1位のみ金）にする。 */
+
+/* --- H1直下の1行メタ情報（箱なし） --- */
+.meta-line {
+  margin: 10px 0 0; font-size: .88rem; color: #555; line-height: 1.7;
+}
+.meta-line a { color: #33475c; text-decoration: underline; text-underline-offset: 3px; }
+.meta-line a:hover { color: #0b5cad; }
+
+/* --- 結論まわり：入れ子の箱を外し、段数を減らす --- */
+.conclusion-card {
+  border: 1px solid #cfd9e2; background: #fff;
+  padding: 20px 22px 16px; margin: 20px 0 24px;
+}
+.cc-main-tile, .cc-tile.cc-pickup {
+  background: transparent; border: none; padding: 0;
+}
+.cc-main-points { gap: 0 28px; margin-top: 8px; }
+.cc-main-point + .cc-main-point { border-left: none; padding-left: 0; }
+.cc-point-label { color: #66788c; }
+.cc-main-note {
+  margin: 14px 0 0; font-size: .82rem; color: #555; line-height: 1.7;
+}
+.cc-price-note {
+  background: transparent; border: none; border-radius: 0;
+  border-top: 1px solid #e6ebf0;
+  margin-top: 16px; padding: 12px 0 0;
+}
+.cc-for {
+  background: transparent; border-left: none; padding: 0;
+}
+
+/* --- カード一覧の見出し（順位の種類はここに1回だけ） --- */
+.cards-heading { margin: 28px 0 4px; }
+.cards-lead { margin: 6px 0 16px; }
+
+/* --- 各社カード：余白を増やし、装飾を減らす --- */
+.c-cards { gap: 22px; }
+.c-card {
+  border: 1px solid #dde4ec; border-radius: 12px;
+  padding: 22px 24px 18px;
+}
+.c-card.rank-top1 { border: 2px solid #d9a514; background: #fffdf4; }
+.c-head { border-bottom: none; padding-bottom: 0; gap: 12px; }
+.c-card .rank-badge {
+  min-width: 32px; height: 32px; font-size: 1rem;
+  background: #eef3f8; color: #33475c; box-shadow: none;
+}
+.c-card.rank-top1 .rank-badge {
+  background: #f7c948; color: #5c4300; box-shadow: inset 0 0 0 1.5px #d9a514;
+}
+.c-score { font-size: .9rem; }
+.c-score strong { font-size: 1.15rem; }
+.c-points { gap: 0 28px; margin-top: 16px; }
+.c-point + .c-point { border-left: none; padding-left: 0; }
+.c-point h4 { color: #66788c; margin-bottom: 10px; }
+.c-plan { margin-bottom: 10px; }
+.c-chips { flex-wrap: nowrap; gap: 6px; }
+.c-chips li {
+  border: none; background: #f1f5f9; white-space: nowrap;
+  padding: 3px 10px; font-size: .76rem;
+}
+.c-for-text {
+  background: transparent; border-left: none; padding: 0;
+  line-height: 1.75;
+}
+.c-detail { margin-top: 16px; padding-top: 10px; }
+.c-cta { margin-top: 16px; }
+
+/* --- 狭い画面 --- */
+@media (max-width: 860px) {
+  .conclusion-card { padding: 16px 16px 12px; }
+  .cc-main-points { gap: 0; }
+  .cc-main-point + .cc-main-point {
+    border-top: 1px solid #edf1f5; margin-top: 14px; padding-top: 4px;
+  }
+  .c-card { padding: 18px 16px 14px; }
+  .c-points { gap: 0; }
+  .c-point + .c-point {
+    border-top: 1px solid #edf1f5; margin-top: 16px; padding-top: 14px;
+  }
+  .c-chips li { font-size: .72rem; padding: 2px 8px; }
+  .c-score { width: auto; margin-left: auto; text-align: right; }
+}
+
+/* ==== Mission 55 ここまで ==== */
