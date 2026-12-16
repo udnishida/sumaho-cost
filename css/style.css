@@ -478,3 +478,235 @@ table.calc tbody tr:nth-child(even) td:first-child { background: #f7fafc; }
 }
 
 /* ==== Mission 51 ここまで ==== */
+
+/* ==== Mission 53（他社ベンチマーク採用：順位の視覚化とスマホのカード化）ここから ====
+   参考：価格.com（カード＋全幅CTA、更新日の定位置）、マイベスト（スコア数値の可視化、
+   「まず検討」＋ただし書き）、マイナビ シムシムワールド（冒頭の広告表示と更新日の定位置、
+   条件別の一言）、クポミル（スマホのカード型ランキング、順位バッジ）。
+   料金・計算・順位・スコアは変更しない。順位バッジとスコアバーは表示済みの
+   順位・スコアを機械的に可視化するだけ。PR表示の位置と順位の公平さの見え方は維持する。 */
+
+/* --- 信頼チップ（H1直下の定位置：比較範囲・計算前提・確認日・順位の決め方） --- */
+.meta-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; }
+.meta-chips .chip {
+  display: inline-flex; align-items: center; min-height: 28px;
+  padding: 2px 10px; border: 1px solid #cfd9e2; border-radius: 999px;
+  background: #f7fafc; font-size: .8rem; font-weight: 600; color: #33475c;
+}
+.meta-chips .chip-link { color: #0b5cad; text-decoration: none; border-color: #0b5cad; background: #fff; }
+.meta-chips .chip-link:hover { background: #eef4fa; }
+.meta-chips .chip-link:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
+
+/* --- 結論タイルの「向いている人」一言 --- */
+.cc-for {
+  margin: 8px 0 0; padding: 6px 10px;
+  border-left: 3px solid #0b5cad; background: #f4f7fa;
+  font-size: .85rem; font-weight: 600; color: #33475c; line-height: 1.6;
+}
+
+/* --- 公式サイトボタン（全社同一の色・文言。広告リンク化の際はPR表示と併用する） --- */
+.official-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 8px 16px;
+  background: #0b5cad; color: #fff; border-radius: 6px;
+  font-weight: 700; font-size: .9rem; text-decoration: none; white-space: nowrap;
+}
+.official-btn:hover { background: #094e8f; }
+.official-btn:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
+table.compare .official-btn { min-height: 40px; padding: 6px 8px; font-size: .82rem; max-width: 100%; }
+table.compare th:nth-child(3) { width: 10%; }  /* 総合スコア（ボタン列へ1%回す） */
+table.compare th:nth-child(13) { width: 9%; }  /* 公式サイト（ボタンが収まる幅） */
+
+/* --- 順位バッジ（1〜3位は金・銀・銅、4位以下は淡色。順位の数値そのものは不変） --- */
+.rank-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 30px; height: 30px; padding: 0 6px;
+  border-radius: 999px; background: #eef3f8; color: #33475c;
+  font-weight: 800; font-size: .95rem; font-variant-numeric: tabular-nums;
+}
+.rank-badge.rank-1 { background: #f7c948; color: #5c4300; box-shadow: inset 0 0 0 1.5px #d9a514; }
+.rank-badge.rank-2 { background: #dde3e9; color: #3d4a57; box-shadow: inset 0 0 0 1.5px #aeb9c4; }
+.rank-badge.rank-3 { background: #f0c9a6; color: #6b3d12; box-shadow: inset 0 0 0 1.5px #d99a5c; }
+table.compare td.rank-cell { text-align: center; vertical-align: top; padding-top: 10px; }
+/* 1位行の静かな強調（地色のみ。総額列の強調色は維持） */
+table.compare tr.rank-top1 td { background: #fff8e6; }
+table.compare tr.rank-top1 td.total, table.compare tr.rank-top1 td.monthly { background: #fdeec3; }
+
+/* --- スコアバー（表示済みの総合スコアを100点満点のバーで可視化。全社同一色） --- */
+.score-bar {
+  display: block; height: 6px; margin-top: 5px;
+  background: #e3eaf1; border-radius: 3px; overflow: hidden;
+}
+.score-bar > span { display: block; height: 100%; background: #0b5cad; border-radius: 3px; }
+
+/* --- スマホ：比較表を1社1カードに変換（横スクロールをなくす） --- */
+@media (max-width: 640px) {
+  .table-wrap { overflow-x: visible; }
+  table.compare { display: block; min-width: 0; width: 100%; font-size: .92rem; }
+  table.compare thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  table.compare tbody { display: block; }
+  table.compare tr {
+    display: block; margin: 0 0 14px; padding: 10px 14px 12px;
+    background: #fff; border: 1px solid #cfd9e2; border-radius: 10px;
+  }
+  table.compare tr.rank-top1 { border: 2px solid #d9a514; background: #fffdf4; }
+  table.compare td {
+    display: block; position: relative;
+    border: none; border-bottom: 1px solid #edf1f5;
+    padding: 7px 0 7px 37%; text-align: right;
+    box-shadow: none; background: transparent;
+  }
+  table.compare td::before {
+    content: attr(data-label);
+    position: absolute; left: 0; top: 7px; width: 34%;
+    text-align: left;
+    font-size: .8rem; font-weight: 700; color: #555; line-height: 1.5;
+  }
+  table.compare td:first-child, table.compare td:nth-child(2) {
+    position: static; box-shadow: none; background: transparent;
+  }
+  /* カード見出し：順位バッジと会社名 */
+  table.compare td.rank-cell { text-align: left; border-bottom: none; padding: 2px 0 0; }
+  table.compare td.rank-cell::before { content: none; }
+  table.compare td.carrier {
+    text-align: left; padding: 2px 0 6px;
+    font-size: 1.08rem;
+  }
+  table.compare td.carrier::before { content: none; }
+  /* スコア：数値とバーを右側に積む */
+  table.compare td.score .score-bar { width: 96px; margin: 4px 0 0 auto; }
+  /* 総額はカード内の主役として帯表示 */
+  table.compare td.total {
+    background: #eef4fa; border-radius: 6px; border-bottom: none;
+    padding: 9px 10px 9px 37%; margin-top: 6px; font-size: 1.18rem;
+  }
+  table.compare td.total::before { left: 10px; top: 10px; width: 32%; }
+  table.compare tr.rank-top1 td.total { background: #fdeec3; }
+  table.compare td.monthly { background: transparent; }
+  /* 注意事項と公式ボタンは全幅 */
+  table.compare td.note { text-align: left; padding-left: 0; }
+  table.compare td.note::before { content: none; }
+  table.compare td:last-child { border-bottom: none; padding: 10px 0 2px; }
+  table.compare td:last-child::before { content: none; }
+  table.compare .official-btn { display: flex; width: 100%; min-height: 48px; font-size: .95rem; }
+  .cc-links .official-btn { flex: 1 1 auto; }
+}
+
+/* ==== Mission 53 ここまで ==== */
+
+/* ==== Mission 54（作り直し：「回線／料金例／向いてる人」の3点構造を全社の中心に）ここから ====
+   ユーザーの言葉「回線、料金例、向いてる人 この3つにポイントを絞れているのがすごく親切」を核に、
+   比較4ページの各社提示を3点カードに作り直す。料金・計算・順位・スコアは変更しない。
+   順位バッジ・スコアバー・公式サイトボタン・信頼チップは維持。青文字リンクの多用と
+   目立ちすぎるPRタグは、読みにくさを避けるため色を落とす（PR表示自体は維持）。 */
+
+/* --- 3点カード --- */
+.cards-lead { font-size: .92rem; color: #444; margin: 16px 0 12px; }
+.c-cards { display: flex; flex-direction: column; gap: 16px; }
+.c-card {
+  border: 1px solid #cfd9e2; border-radius: 10px; background: #fff;
+  padding: 16px 18px 14px; scroll-margin-top: 16px;
+}
+.c-card.rank-top1 { border: 2px solid #d9a514; background: #fffdf4; }
+.c-head {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  border-bottom: 1px solid #edf1f5; padding-bottom: 10px;
+}
+.c-head .rank-badge { min-width: 34px; height: 34px; font-size: 1.05rem; }
+.c-carrier { margin: 0; font-size: 1.18rem; font-weight: 700; line-height: 1.4; }
+.c-score { margin-left: auto; text-align: right; font-size: .85rem; color: #33475c; font-variant-numeric: tabular-nums; }
+.c-score strong { font-size: 1.12rem; color: #222; }
+.c-score .score-bar { width: 120px; margin: 4px 0 0 auto; }
+.c-score-sub { font-size: .8rem; color: #555; }
+.c-points {
+  display: grid; grid-template-columns: 1.15fr 1fr 1.15fr; gap: 0 20px;
+  margin-top: 12px;
+}
+.c-point { min-width: 0; }
+.c-point + .c-point { border-left: 1px solid #edf1f5; padding-left: 20px; }
+.c-point h4 {
+  margin: 0 0 8px; font-size: .82rem; font-weight: 700; color: #0b5cad;
+  letter-spacing: .08em;
+}
+.c-plan { margin: 0 0 8px; font-weight: 700; line-height: 1.55; }
+.c-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.c-chips li {
+  font-size: .78rem; font-weight: 600; color: #33475c;
+  background: #f4f7fa; border: 1px solid #d5e0ea; border-radius: 999px;
+  padding: 2px 9px; line-height: 1.5;
+}
+.c-total-label { margin: 0; font-size: .78rem; color: #555; }
+.c-total {
+  margin: 2px 0 0; font-size: 1.9rem; font-weight: 800; line-height: 1.25;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.c-total small { font-size: .95rem; font-weight: 700; }
+.c-monthly { margin: 2px 0 0; font-size: .98rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.c-breakdown { margin: 6px 0 0; font-size: .8rem; color: #555; line-height: 1.65; font-variant-numeric: tabular-nums; }
+.c-breakdown-note { margin: 2px 0 0; font-size: .78rem; color: #555; line-height: 1.6; }
+.c-totalrank { margin: 4px 0 0; font-size: .82rem; font-weight: 600; color: #33475c; }
+.c-for-text {
+  margin: 0; padding: 8px 12px;
+  border-left: 3px solid #0b5cad; background: #f4f7fa;
+  font-size: .95rem; font-weight: 600; color: #33475c; line-height: 1.7;
+}
+.c-detail { margin-top: 12px; border-top: 1px solid #edf1f5; padding-top: 8px; }
+.c-detail > summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 7px; min-height: 32px;
+  font-size: .88rem; font-weight: 700; color: #33475c;
+}
+.c-detail > summary::-webkit-details-marker { display: none; }
+.c-detail > summary::before {
+  content: ""; width: 0; height: 0; flex: none;
+  border-left: 5px solid #33475c; border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent;
+  transition: transform .15s;
+}
+.c-detail[open] > summary::before { transform: rotate(90deg); }
+.c-detail > summary:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
+.c-detail-list { margin: 8px 0 4px; font-size: .88rem; }
+.c-detail-list > div { display: grid; grid-template-columns: 96px 1fr; gap: 2px 12px; padding: 6px 0; border-bottom: 1px solid #f0f3f7; }
+.c-detail-list > div:last-child { border-bottom: none; }
+.c-detail-list dt { font-weight: 700; color: #33475c; }
+.c-detail-list dd { margin: 0; line-height: 1.7; font-variant-numeric: tabular-nums; }
+.c-cta { margin: 12px 0 2px; text-align: right; }
+
+/* 狭い画面：3点を縦に積み、区切り線で分ける */
+@media (max-width: 860px) {
+  .c-points { grid-template-columns: 1fr; gap: 0; }
+  .c-point + .c-point { border-left: none; padding-left: 0; border-top: 1px solid #edf1f5; margin-top: 12px; padding-top: 12px; }
+  .c-total { font-size: 1.7rem; }
+  .c-cta { text-align: left; }
+  .c-cta .official-btn { display: flex; width: 100%; min-height: 48px; font-size: .95rem; }
+  .c-score { margin-left: 0; width: 100%; text-align: left; }
+  .c-score .score-bar { margin: 4px 0 0; }
+  .c-detail-list > div { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* --- 結論タイル内の3点ラベル --- */
+.cc-point-label {
+  margin: 12px 0 2px; font-size: .76rem; font-weight: 700; color: #0b5cad;
+  letter-spacing: .08em;
+}
+.cc-tile .cc-point-label:first-of-type { margin-top: 10px; }
+.cc-tile .cc-figure-label { margin-top: 0; }
+.cc-tile .cc-for { margin-top: 2px; }
+
+/* --- 青文字リンクの多用を避ける：カード・タイル内の案内リンクは濃色＋下線に --- */
+.cc-links a:not(.official-btn) {
+  color: #33475c; text-decoration: underline; text-underline-offset: 3px;
+}
+.cc-links a:not(.official-btn):hover { color: #0b5cad; }
+.note-fold > summary { color: #33475c; }
+.note-fold > summary::before { border-left-color: #33475c; }
+
+/* --- PR表示：表示自体は維持しつつ、枠とラベルの色を落として読みやすくする --- */
+.pr-notice { border: 1px solid #b9c9d8; }
+.pr-notice .pr-label {
+  background: #fff; color: #0b5cad; border: 1px solid #0b5cad;
+}
+
+/* ==== Mission 54 ここまで ==== */
