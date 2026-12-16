@@ -338,3 +338,143 @@ table.calc { min-width: 640px; }
 table.calc td.num .sub { display: block; white-space: normal; }
 table.calc td.plan { min-width: 7em; }
 .formula-long .f-term { white-space: normal; }
+
+/* ==== Mission 51（デザイン監査・推奨案：結論の前倒しと折りたたみ）ここから ====
+   料金・計算・順位・スコアは変更しない。変更は表示のみ：
+   結論サマリーカード、目次・条件・注意事項の折りたたみ、
+   結論表のスマホフィット、表の列幅と折り返しの是正、ヘッダー圧縮。 */
+
+/* --- 結論サマリーカード（比較ページ冒頭） --- */
+.conclusion-card {
+  border: 2px solid #0b5cad; border-radius: 10px;
+  padding: 16px 18px 12px; margin: 18px 0 22px; background: #f7fafc;
+}
+.conclusion-card .cc-title {
+  margin: 0 0 12px; font-size: 1.05rem; font-weight: 700; color: #0b5cad;
+}
+.cc-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cc-tiles.cc-single { grid-template-columns: 1fr; }
+.cc-tile {
+  background: #fff; border: 1px solid #cfd9e2; border-radius: 8px;
+  padding: 14px 16px 12px;
+}
+.cc-tile.cc-pickup { border: 2px solid #0b5cad; }
+.cc-label { margin: 0; font-size: .82rem; font-weight: 700; color: #0b5cad; letter-spacing: .04em; }
+.cc-carrier { margin: 4px 0 0; font-size: 1.05rem; font-weight: 700; line-height: 1.5; }
+.cc-plan { margin: 0; font-size: .85rem; color: #555; }
+.cc-figure { margin: 10px 0 0; font-size: 1.7rem; font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cc-figure small { font-size: .95rem; font-weight: 700; }
+.cc-figure-label { margin: 8px 0 0; font-size: .8rem; color: #555; }
+.cc-sub { margin: 4px 0 0; font-size: .9rem; color: #444; font-variant-numeric: tabular-nums; }
+.cc-note { margin: 6px 0 0; font-size: .82rem; color: #555; line-height: 1.65; }
+.cc-links { margin: 12px 0 0; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.cc-links a { font-weight: 700; }
+.conclusion-card .cc-foot { margin: 12px 0 4px; font-size: .85rem; color: #444; line-height: 1.7; }
+@media (max-width: 640px) {
+  .cc-tiles { grid-template-columns: 1fr; gap: 10px; }
+  .cc-figure { font-size: 1.55rem; }
+  .conclusion-card { padding: 14px 14px 10px; }
+}
+
+/* --- トップ：ヒーローの最安タイル --- */
+.home .hero-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 6px; }
+.home .hero-tile {
+  display: block; background: #f7fafc; border: 1px solid #cfd9e2; border-radius: 8px;
+  padding: 12px 14px 10px; text-decoration: none; color: #222;
+}
+.home .hero-tile:hover { border-color: #0b5cad; }
+.home .hero-tile:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
+.home .hero-tile-band { display: block; font-size: .82rem; font-weight: 700; color: #0b5cad; }
+.home .hero-tile-total { display: block; font-size: 1.55rem; font-weight: 800; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.home .hero-tile-total small { font-size: .9rem; font-weight: 700; }
+.home .hero-tile-carrier { display: block; font-size: .9rem; font-weight: 600; }
+.home .hero-tile-link { display: block; margin-top: 6px; font-size: .85rem; font-weight: 700; color: #0b5cad; }
+.home .hero-tile-link::after { content: " →"; }
+.home .note-box-compact { font-size: .88rem; }
+@media (max-width: 640px) {
+  .home .hero-tiles { grid-template-columns: 1fr; gap: 8px; }
+  .home .hero-tile { padding: 10px 12px 8px; }
+  .home .hero-tile-total { font-size: 1.4rem; }
+}
+
+/* --- 目次の折りたたみ --- */
+.toc-fold > summary {
+  font-weight: 700; cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 8px; min-height: 32px;
+}
+.toc-fold > summary::-webkit-details-marker { display: none; }
+.toc-fold > summary::before {
+  content: ""; width: 0; height: 0;
+  border-left: 6px solid #0b5cad; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+  transition: transform .15s;
+}
+.toc-fold[open] > summary::before { transform: rotate(90deg); }
+.toc-fold > summary::after { content: "（タップで開く）"; font-size: .8rem; font-weight: 400; color: #555; }
+.toc-fold[open] > summary::after { content: "（タップで閉じる）"; }
+.toc-fold > summary:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
+
+/* --- 条件ボックスの折りたたみ（比較表の後ろへ移動） --- */
+.conditions-fold > summary {
+  font-weight: 700; font-size: 1.05rem; cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 8px; min-height: 36px; flex-wrap: wrap;
+}
+.conditions-fold > summary::-webkit-details-marker { display: none; }
+.conditions-fold > summary::before {
+  content: ""; width: 0; height: 0;
+  border-left: 6px solid #0b5cad; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+  transition: transform .15s;
+}
+.conditions-fold[open] > summary::before { transform: rotate(90deg); }
+.conditions-fold .fold-sub { font-size: .82rem; font-weight: 400; color: #555; }
+.conditions-fold > summary:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
+.conditions-fold > ul { margin: 8px 0 4px; }
+
+/* --- 比較表：注意事項の折りたたみと列の是正 --- */
+.note-fold > summary {
+  cursor: pointer; color: #0b5cad; font-weight: 700; font-size: .82rem;
+  list-style: none; min-height: 28px; display: flex; align-items: center; gap: 6px;
+}
+.note-fold > summary::-webkit-details-marker { display: none; }
+.note-fold > summary::before {
+  content: ""; width: 0; height: 0;
+  border-left: 5px solid #0b5cad; border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent;
+  transition: transform .15s; flex: none;
+}
+.note-fold[open] > summary::before { transform: rotate(90deg); }
+.note-fold > summary:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
+.note-fold p { margin: 6px 0 2px; }
+table.compare th:nth-child(3) { width: 11%; }  /* 総合スコア（表示は点数のみのため縮小） */
+table.compare th:nth-child(12) { width: 11%; }  /* 注意事項（PCでは開いて表示するため従来幅） */
+table.compare th:nth-child(8) { width: 9%; }  /* 通話条件 */
+table.compare th:nth-child(13) { width: 8%; }  /* 公式サイト（1文字ずつの折り返しを解消） */
+table.compare td.monthly { white-space: nowrap; }
+table.compare .official-link { white-space: nowrap; font-weight: 600; }
+table.compare tr[id] { scroll-margin-top: 16px; }
+h2[id], h3[id] { scroll-margin-top: 16px; }
+
+/* --- 計算表：結論表はスマホでも横スクロールなしで収める --- */
+@media (max-width: 640px) {
+  table.calc-fit { min-width: 0; width: 100%; font-size: .82rem; }
+  table.calc-fit th, table.calc-fit td { padding: 6px; }
+  table.calc-fit td.carrier { white-space: normal; }
+}
+/* 計算表の先頭列（容量帯・世帯構成など）を横スクロール時に固定する */
+table.calc th:first-child, table.calc td:first-child {
+  position: sticky; left: 0; z-index: 2; background: #fff;
+  box-shadow: 1px 0 0 #ccc;
+}
+table.calc thead th:first-child { background: #eef3f8; z-index: 3; }
+table.calc tbody tr:nth-child(even) td:first-child { background: #f7fafc; }
+@media (min-width: 1100px) {
+  table.calc th:first-child, table.calc td:first-child { position: static; box-shadow: none; }
+}
+
+/* --- スマホ：ヘッダーの圧縮（ファーストビューを本文に回す） --- */
+@media (max-width: 640px) {
+  .site-header { padding: 8px 0 6px; }
+  .site-name { font-size: 1.1rem; }
+  .site-nav { margin-top: 2px; gap: 0 4px; }
+  .site-nav a { min-height: 40px; padding: 4px 8px; font-size: .88rem; }
+}
+
+/* ==== Mission 51 ここまで ==== */
