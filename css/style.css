@@ -943,3 +943,96 @@ table.compare tr.rank-top1 td.total, table.compare tr.rank-top1 td.monthly { bac
 }
 
 /* ==== Mission 56 ここまで ==== */
+
+/* ==== Mission 57（トップ簡素化・20GB結論文言）ここから ====
+   トップの最安表示の重複をなくし、要素の密度と縦の長さを抑える。
+   料金・計算・順位・スコアは変更しない。 */
+.home section { margin-top: 34px; }
+.home h2 {
+  border-bottom: 1px solid #cfd9e2;
+  font-size: 1.28rem; line-height: 1.45;
+}
+.home h3 { font-size: 1.02rem; margin: 0 0 10px; color: #33475c; }
+.home .hero .lead { line-height: 1.8; }
+.home .fineprint { font-size: .82rem; color: #66788c; line-height: 1.7; }
+.home-ad-line {
+  margin: 12px 0 0; font-size: .88rem; color: #555; line-height: 1.7;
+}
+.home a:not(.hero-tile):not(.card) {
+  color: #33475c; text-decoration: underline; text-underline-offset: 3px;
+}
+.home a:not(.hero-tile):not(.card):hover { color: #0b5cad; }
+.home .hero-tiles { gap: 14px; margin-top: 16px; }
+.home .hero-tile { padding: 16px 16px 14px; }
+.home .hero-tile-band { color: #66788c; }
+.home .hero-tile-point { display: block; margin-top: 10px; }
+.home .hero-tile-label {
+  display: block; font-size: .76rem; font-weight: 800; color: #66788c;
+  letter-spacing: .04em; margin-bottom: 2px;
+}
+.home .hero-tile-carrier { font-size: 1.02rem; line-height: 1.45; }
+.home .hero-tile-carrier small {
+  display: block; font-size: .82rem; font-weight: 600; color: #555;
+}
+.home .hero-tile-total { font-size: 1.62rem; }
+.home .hero-tile-monthly {
+  display: block; font-size: .86rem; color: #555;
+  font-variant-numeric: tabular-nums;
+}
+.home .hero-tile-who { display: block; font-size: .9rem; color: #444; line-height: 1.6; }
+.home .hero-tile-link { color: #33475c; }
+.home-conclusion-note {
+  margin: 12px 0 0; font-size: .9rem; color: #444; line-height: 1.75;
+}
+.home-meta-line {
+  margin: 8px 0 0; font-size: .88rem; color: #555; line-height: 1.7;
+}
+.home .section-lead { line-height: 1.8; }
+.home .home-persona-cards {
+  grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px;
+}
+.home .card {
+  border-color: #dde4ec; border-radius: 12px;
+  padding: 16px 16px 14px; box-shadow: none;
+}
+.home .card-usage { font-size: 1.02rem; line-height: 1.45; }
+.home .card-use { font-size: .88rem; line-height: 1.65; }
+.home .card-link { color: #33475c; padding-top: 12px; }
+.home-link-groups {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; margin-top: 16px;
+}
+.home-link-list { list-style: none; margin: 0; padding: 0; }
+.home-link-list li {
+  border-top: 1px solid #edf1f5; padding: 10px 0;
+  line-height: 1.6;
+}
+.home-link-list li:first-child { border-top: none; padding-top: 2px; }
+.home-link-list a { font-weight: 800; }
+.home-link-list span {
+  display: block; font-size: .86rem; color: #66788c; margin-top: 1px;
+}
+.home .cond-box {
+  border: none; border-top: 1px solid #dde4ec; border-radius: 0;
+  padding: 0; margin-top: 14px;
+}
+.home .cond-box .row { padding: 8px 0; }
+.home .formula {
+  background: transparent; border: none; border-radius: 0;
+  text-align: left; padding: 0; margin-top: 16px;
+  font-size: 1rem; line-height: 1.8;
+}
+.home .formula-note { line-height: 1.8; }
+.home .companies { line-height: 1.9; }
+
+@media (max-width: 900px) {
+  .home .home-persona-cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .home section { margin-top: 28px; }
+  .home .home-persona-cards { grid-template-columns: 1fr; gap: 10px; }
+  .home-link-groups { grid-template-columns: 1fr; gap: 14px; }
+  .home .hero-tile { padding: 14px 14px 12px; }
+  .home .hero-tile-total { font-size: 1.5rem; }
+  .home .cond-box .row { padding: 7px 0; }
+}
+/* ==== Mission 57 ここまで ==== */
